@@ -1,4 +1,5 @@
 
+
 const {
   Client,
   GatewayIntentBits,
@@ -7,7 +8,15 @@ const {
   Events
 } = require("discord.js");
 
-// Create the bot
+const token = process.env.DISCORD_TOKEN;
+
+if (!token) {
+  console.error("ERROR: DISCORD_TOKEN is missing!");
+  process.exit(1);
+}
+
+console.log("Token detected:", Boolean(token));
+
 const client = new Client({
   intents: [
     GatewayIntentBits.Guilds,
@@ -15,34 +24,36 @@ const client = new Client({
   ]
 });
 
-// When the bot starts
+// Bot startup
 client.once(Events.ClientReady, (bot) => {
   console.log(`Logged in as ${bot.user.tag}`);
 
-  // Required free-host branding
   bot.user.setActivity("Hosted by host.cogitdev.net", {
     type: ActivityType.Playing
   });
+
+  console.log("EYEKONSWORLD welcome bot is online!");
 });
 
-// When somebody joins the server
+// Welcome new members
 client.on(Events.GuildMemberAdd, async (member) => {
   try {
-    const channel = await member.guild.channels.fetch(
-      process.env.WELCOME_CHANNEL_ID
-    );
+    const channelId = process.env.WELCOME_CHANNEL_ID;
+
+    if (!channelId) {
+      console.error("WELCOME_CHANNEL_ID is missing!");
+      return;
+    }
+
+    const channel = await member.guild.channels.fetch(channelId);
 
     if (!channel || !channel.isTextBased()) {
-      console.log("Welcome channel not found.");
+      console.error("Welcome channel not found!");
       return;
     }
 
     const rulesChannel = process.env.RULES_CHANNEL_ID;
-
-    const rulesText = rulesChannel
-      ? `<#${rulesChannel}>`
-      : "#rules";
-
+    const rulesText = rulesChannel ? `<#${rulesChannel}>` : "#rules";
     const gif = process.env.WELCOME_GIF_URL;
 
     const embed = new EmbedBuilder()
@@ -50,16 +61,15 @@ client.on(Events.GuildMemberAdd, async (member) => {
       .setTitle("Welcome to EYEKONSWORLD!")
       .setDescription(
         `Hey **${member.user.username}**! ` +
-        `This is the Discord server for the amazing KATSEYE community. ` +
+        "This is the Discord server for the amazing KATSEYE community. " +
         `Don't forget to check out our rules in ${rulesText} ` +
-        `and explore the server!`
+        "and explore the server!"
       )
       .setFooter({
         text: `Member #${member.guild.memberCount}`
       })
       .setTimestamp();
 
-    // Add a thumbnail if a GIF URL is configured
     if (gif) {
       embed.setThumbnail(gif);
     }
@@ -76,5 +86,7 @@ client.on(Events.GuildMemberAdd, async (member) => {
   }
 });
 
-// Connect to Discord
-client.login(process.env.DISCORD_TOKEN);
+// Login
+client.login(token).catch((error) => {
+  console.error("Discord login failed:", error.message);
+});
