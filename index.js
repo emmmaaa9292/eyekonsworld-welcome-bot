@@ -1,4 +1,6 @@
-
+require("dotenv").config({
+  path: "/home/container/.env"
+});
 
 const {
   Client,
