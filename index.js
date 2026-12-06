@@ -14,7 +14,8 @@ if (!token) {
   console.error("ERROR: DISCORD_TOKEN is missing!");
   process.exit(1);
 }
-
+console.log("DISCORD_TOKEN detected:", !!process.env.DISCORD_TOKEN);
+console.log("TOKEN-related variables:", Object.keys(process.env).filter(k => k.toUpperCase().includes("TOKEN")));
 console.log("Environment check:", {
   tokenExists: Boolean(process.env.DISCORD_TOKEN),
   variableNames: Object.keys(process.env).filter(
