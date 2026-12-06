@@ -36,10 +36,6 @@ const client = new Client({
 client.once(Events.ClientReady, (bot) => {
   console.log(`Logged in as ${bot.user.tag}`);
 
-  bot.user.setActivity("Hosted by host.cogitdev.net", {
-    type: ActivityType.Playing
-  });
-
   console.log("EYEKONSWORLD welcome bot is online!");
 });
 
@@ -68,8 +64,8 @@ client.on(Events.GuildMemberAdd, async (member) => {
       .setColor("#D8B4F8")
       .setTitle("Welcome to EYEKONSWORLD!")
       .setDescription(
-        `Hey **${member.user.username}**! ` +
-        "This is the Discord server for the amazing KATSEYE community. " +
+        `Welcome **${member.user.username}**! ` +
+        "This is the unofficial discord server for the KATSEYE community. " +
         `Don't forget to check out our rules in ${rulesText} ` +
         "and explore the server!"
       )
