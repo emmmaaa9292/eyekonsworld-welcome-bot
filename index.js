@@ -15,7 +15,12 @@ if (!token) {
   process.exit(1);
 }
 
-console.log("Token detected:", Boolean(token));
+console.log("Environment check:", {
+  tokenExists: Boolean(process.env.DISCORD_TOKEN),
+  variableNames: Object.keys(process.env).filter(
+    key => key.includes("TOKEN")
+  )
+});
 
 const client = new Client({
   intents: [
