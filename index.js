@@ -61,7 +61,7 @@ client.on(Events.GuildMemberAdd, async (member) => {
     const gif = process.env.WELCOME_GIF_URL;
 
     const embed = new EmbedBuilder()
-      .setColor("#D8B4F8")
+      .setColor("##FFFFFF")
       .setTitle("Welcome to EYEKONSWORLD!")
       .setDescription(
         `Welcome **${member.user.username}**! ` +
